@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --burgundy: #7a102c;
+    --brand-pink: #d81b60;
+    --input-border: #999;
+}
+
+.contact-section {
+    padding: 60px 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-family: 'Arial', sans-serif;
+}
+
+.contact-header { text-align: center; margin-bottom: 40px; }
+.section-title { color: var(--burgundy); font-size: 24px; margin-bottom: 10px; }
+.tagline { font-size: 14px; font-weight: bold; }
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Form Styling */
+.contact-form { flex: 1.2; display: flex; flex-direction: column; gap: 15px; }
+.form-row { display: flex; gap: 20px; }
+.form-group { flex: 1; display: flex; flex-direction: column; }
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.required { color: red; }
+
+.form-group input, .form-group textarea {
+    padding: 10px;
+    border: 1.5px solid var(--input-border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.submit-btn {
+    background-color: var(--brand-pink);
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 10px;
+}
+
+/* Divider */
+.vertical-divider {
+    width: 2px;
+    background-color: #ccc;
+    height: auto;
+}
+
+/* Info & Map Styling */
+.contact-info { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.map-box {
+    width: 100%;
+    height: 200px;
+    background-color: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+.map-box img { width: 100%; height: 100%; object-fit: cover; }
+.map-pin {
+    position: absolute;
+    top: 40%; left: 60%;
+    font-size: 30px;
+}
+
+.address-details { font-size: 14px; line-height: 1.5; color: #333; }
+.brand-name { color: var(--burgundy); font-size: 18px; margin: 0 0 5px 0; }
+.label { color: var(--brand-pink); font-weight: bold; margin-top: 15px; }
+.email-link { color: #007bff; text-decoration: none; cursor: pointer; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-container { flex-direction: column; }
+    .vertical-divider { display: none; }
+    .form-row { flex-direction: column; }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="contact-section">
+    <div class="contact-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="tagline">We would love to hear from you. Share your thoughts and queries with us!</p>
+    </div>
+
+    <div class="contact-container">
+        <form class="contact-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name <span class="required">*</span></label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile No <span class="required">*</span></label>
+                    <input type="tel" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email ID <span class="required">*</span></label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>City <span class="required">*</span></label>
+                    <input type="text" required>
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label>Subject <span class="required">*</span></label>
+                <input type="text" required>
+            </div>
+            <div class="form-group full-width">
+                <label>Message <span class="required">*</span></label>
+                <textarea rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+
+        <div class="vertical-divider"></div>
+
+        <div class="contact-info">
+            <div class="map-box">
+                <img src="map.PNG" alt="Location Map">
+                <div class="map-pin">📍</div>
+            </div>
+
+            <div class="address-details">
+                <h3 class="brand-name">The Dessert House</h3>
+                <p class="label">Registered Address:</p>
+                <p>No. 123, Karaikudi, Tamil Nadu, India.</p>
+
+                <p class="label branches">Branches:</p>
+                <p>Sivagangai, Pudukottai, Madurai, Tiruchirapalli, Thanjavur, Thirunelveli, Vilupuram, Chennai, Coimbatore.</p>
+
+                <p class="label contact-label">Contact Details:</p>
+                <p>+91-987 654 3210</p>
+                <p class="email-link">contact@thedesserthouse.in</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

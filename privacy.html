@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --burgundy: #800020;
+    --text-black: #333;
+    --text-light: #666;
+    --bg-white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-white);
+    margin: 0;
+    padding: 0;
+}
+
+.policy-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 20px;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-black);
+}
+
+.policy-title {
+    color: var(--burgundy);
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--burgundy);
+    display: inline-block;
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+.last-updated {
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.policy-section h3 {
+    color: var(--burgundy);
+    font-size: 1.4rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.policy-section p {
+    margin-bottom: 20px;
+    text-align: justify; /* Matches the formal document look */
+}
+
+.policy-section a {
+    color: var(--burgundy);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.policy-section a:hover {
+    text-decoration: underline;
+}
+
+/* Print Friendly Styles */
+@media print {
+    .policy-container {
+        margin: 0;
+        max-width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+ <div id="header-placeholder"></div>
+
+<main class="policy-container">
+    <h1 class="policy-title">Privacy Policy</h1>
+    
+    <section class="policy-section">
+        <p class="last-updated">Last Updated: October 2023</p>
+        
+        <p>At <strong>The Dessert House</strong>, we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data when you visit our website or use our services.</p>
+
+        <h3>1. Information We Collect</h3>
+        <p>We collect information that you provide directly to us, such as when you create an account, place an order, or contact our customer support. This may include your name, email address, phone number, and delivery address.</p>
+
+        <h3>2. How We Use Your Information</h3>
+        <p>Your information is used to process your orders, provide customer support, and send you updates about your delivery. We may also use your data to improve our website experience and send promotional offers if you have opted in to receive them.</p>
+
+        <h3>3. Data Security</h3>
+        <p>We implement a variety of security measures to maintain the safety of your personal information. Your sensitive data (such as payment information) is encrypted and transmitted via Secure Socket Layer (SSL) technology.</p>
+
+        <h3>4. Third-Party Disclosure</h3>
+        <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties except for trusted partners who assist us in operating our website and conducting our business, so long as those parties agree to keep this information confidential.</p>
+
+        <h3>5. Contact Us</h3>
+        <p>If you have any questions regarding this Privacy Policy, you may contact us using the information below:</p>
+        <p>Email: <a href="mailto:privacy@thedesserthouse.in">privacy@thedesserthouse.in</a></p>
+    </section>
+</main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

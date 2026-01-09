@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.menu-title {
+    color: #800020; /* Deep Burgundy */
+    margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    gap: 25px;
+    max-width: 1000px;
+}
+
+/* Card Styling */
+.browni-card {
+    background-color: #fdf0f0; /* Light pinkish background from image */
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.browni-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image Styling */
+.image-container img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Text and Button Styling */
+.card-content h3 {
+    font-size: 1.1rem;
+    color: #800020;
+    margin: 15px 0 5px 0;
+}
+
+.price {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.order-btn {
+    background-color: #e65a70; /* Pinkish-red button */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.order-btn:hover {
+    background-color: #d1445a;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .menu-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+    </style>
+</head>
+<body>
+    
+    <div id="header-placeholder"></div>
+    <h1 class="menu-title">Pastries</h1>
+
+    <div class="menu-container">
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b1.PNG" alt="Butterscotch Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Kitkat Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b2.PNG" alt="Black Forest Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Classic Walnut Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                 <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b3.PNG" alt="Red Velvet Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Double Chocolate Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                 <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        </div>
+
+        <div class="menu-container">
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b1.PNG" alt="Butterscotch Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Kitkat Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                 <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b2.PNG" alt="Black Forest Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Classic Walnut Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                 <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        <div class="browni-card">
+            <div class="image-container">
+                <img src="b3.PNG" alt="Red Velvet Pastry">
+            </div>
+            <div class="card-content">
+                <h3>Double Chocolate Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <a href="order.html" class="order-btn">Order Online</a>
+            </div>
+        </div>
+
+        </div>
+
+        <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

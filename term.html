@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --burgundy: #800020;
+    --text-dark: #2d2d2d;
+    --text-muted: #666666;
+    --accent-line: #fbcbcb;
+}
+
+body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.terms-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.terms-header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 3px solid var(--accent-line);
+    padding-bottom: 20px;
+}
+
+.terms-title {
+    color: var(--burgundy);
+    font-size: 2.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.effective-date {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.terms-section {
+    margin-bottom: 35px;
+}
+
+.terms-section h3 {
+    color: var(--burgundy);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--burgundy);
+    padding-left: 15px;
+}
+
+.terms-section p {
+    margin: 0 0 15px 0;
+    text-align: justify;
+}
+
+.terms-section ul {
+    padding-left: 20px;
+}
+
+.terms-section li {
+    margin-bottom: 8px;
+    color: #444;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .terms-title {
+        font-size: 1.8rem;
+    }
+    
+    .terms-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+<main class="terms-container">
+    <div class="terms-header">
+        <h1 class="terms-title">Terms & Conditions</h1>
+        <p class="effective-date">Effective Date: January 01, 2024</p>
+    </div>
+
+    <section class="terms-body">
+        <article class="terms-section">
+            <h3>1. Introduction</h3>
+            <p>Welcome to <strong>The Dessert House</strong>. By accessing our website and placing an order, you agree to be bound by these Terms and Conditions. Please read them carefully before using our services.</p>
+        </article>
+
+        <article class="terms-section">
+            <h3>2. Ordering and Delivery</h3>
+            <p>All orders are subject to availability. We reserve the right to refuse service to anyone at any time. Delivery is currently limited to a <strong>5 km radius</strong> from our central kitchen in Karaikudi.</p>
+            <ul>
+                <li>Delivery times are estimates and not guaranteed.</li>
+                <li>Ensure the delivery address provided is accurate.</li>
+                <li>Orders cannot be cancelled once preparation has begun.</li>
+            </ul>
+        </article>
+
+        <article class="terms-section">
+            <h3>3. Pricing and Payment</h3>
+            <p>All prices listed are in Indian Rupees (INR) and are inclusive of applicable taxes unless stated otherwise. Payments must be made in full at the time of placing the order via our secure payment gateway.</p>
+        </article>
+
+        <article class="terms-section">
+            <h3>4. Product Quality</h3>
+            <p>Since our products are perishable, we do not offer returns. However, if you receive a damaged or incorrect item, please contact us within 1 hour of delivery with photographic evidence.</p>
+        </article>
+
+        <article class="terms-section">
+            <h3>5. Intellectual Property</h3>
+            <p>All content on this website, including text, graphics, logos, and images, is the property of The Dessert House and is protected by copyright laws.</p>
+        </article>
+    </section>
+</main>
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

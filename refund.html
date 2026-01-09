@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --burgundy: #800020;
+    --text-dark: #333333;
+    --text-muted: #777777;
+    --soft-pink: #fbcbcb;
+}
+
+body {
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.policy-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+.policy-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--soft-pink);
+    padding-bottom: 20px;
+}
+
+.policy-title {
+    color: var(--burgundy);
+    font-size: 2.2rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.update-tag {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.policy-block {
+    margin-bottom: 30px;
+}
+
+.policy-block h3 {
+    color: var(--burgundy);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.policy-block p {
+    text-align: justify;
+    margin: 0 0 15px 0;
+}
+
+.policy-block ul {
+    padding-left: 20px;
+    color: #444;
+}
+
+.policy-block li {
+    margin-bottom: 10px;
+}
+
+.policy-block a {
+    color: var(--burgundy);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.policy-block a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .policy-title {
+        font-size: 1.6rem;
+    }
+    .policy-container {
+        margin: 20px auto;
+    }
+}
+    </style>
+</head>
+<body>
+    
+<div id="header-placeholder"></div>
+    <main class="policy-container">
+    <div class="policy-header">
+        <h1 class="policy-title">Refund & Cancellation Policy</h1>
+        <p class="update-tag">Effective from: January 2024</p>
+    </div>
+
+    <section class="policy-content">
+        <article class="policy-block">
+            <h3>1. Cancellation Policy</h3>
+            <p>At <strong>The Dessert House</strong>, we start preparing your orders shortly after they are placed to ensure maximum freshness. Therefore, orders once placed cannot be cancelled. However, if you need to modify your delivery address or contact details, please call us immediately at our helpline number.</p>
+        </article>
+
+        <article class="policy-block">
+            <h3>2. Refund Policy</h3>
+            <p>Since our products are perishable food items, we generally do not offer refunds. Refunds will only be considered under the following exceptional circumstances:</p>
+            <ul>
+                <li>The order was not delivered to the customer (excluding cases where the customer provided an incorrect address or was unavailable).</li>
+                <li>The product delivered was completely different from what was ordered.</li>
+                <li>The product arrived in a severely damaged condition.</li>
+            </ul>
+        </article>
+
+        <article class="policy-block">
+            <h3>3. Refund Process</h3>
+            <p>To request a refund, please contact us within <strong>1 hour</strong> of the delivery time at <a href="mailto:support@thedesserthouse.in">support@thedesserthouse.in</a> with your order number and clear photographs of the issue. Approved refunds will be processed back to the original payment method within 5-7 business days.</p>
+        </article>
+
+        <article class="policy-block">
+            <h3>4. Non-Refundable Items</h3>
+            <p>Promotional items, seasonal gift boxes, and customized bulk orders are strictly non-refundable once the production process has been initiated.</p>
+        </article>
+    </section>
+</main>
+
+ <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

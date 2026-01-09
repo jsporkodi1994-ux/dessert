@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="order-page">
+        <h1 class="page-title">Order Online</h1>
+        <p class="note"><b>Note:</b> Delivery within the limit of 5 Kms Only.</p>
+        <p class="note">Pick Up will be initiated through SMS once your order get ready.</p>
+
+        <div class="toggle-container">
+            <a href="order.html" class="toggle-btn ">Delivery</a>
+            <a href="pickup.html" class="toggle-btn active">Pick Up</a>
+        </div>
+
+        <section class="form-section">
+            <div class="illustration">
+                <img src="about.PNG" alt="Dessert Shop Illustration">
+            </div>
+
+            <div class="divider"></div>
+
+            <form class="order-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Name <span>*</span></label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile No <span>*</span></label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email ID <span>*</span></label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City <span>*</span></label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name <span>*</span></label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity <span>*</span></label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Pick up Branch Name <span>*</span></label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Message <span>*</span></label>
+                        <textarea rows="4" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </section>
+
+        <footer class="contact-footer">
+            <div class="map-container">
+                <img src="map.PNG" alt="Location Map">
+            </div>
+            <div class="contact-info">
+                <h3>The Dessert House</h3>
+                <p><strong>Registered Address:</strong><br> No. 123, Karaikudi, Tamil Nadu, India.</p>
+                <p><strong>Branches:</strong><br> Sivagangai, Pudukottai, Madurai, Tiruchirapalli, Thanjavur, Thirunelveli, Vilupuram, Chennai, Coimbatore.</p>
+                <p><strong>Contact Details:</strong><br> +91-987 654 3210<br> <a href="mailto:contact@thedesserthouse.in">contact@thedesserthouse.in</a></p>
+            </div>
+        </footer>
+    </main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

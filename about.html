@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --burgundy: #7a102c;
+    --main-pink: #fbcbc9;
+    --dark-pink: #d81b60;
+    --light-bg: #f9f0f0;
+}
+
+.about-us {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Header Text */
+.section-title { color: var(--burgundy); font-size: 1.8rem; text-decoration: underline; margin-bottom: 10px; }
+.tagline { color: var(--burgundy); font-weight: bold; margin-bottom: 5px; }
+.description { font-size: 14px; color: #333; max-width: 600px; margin: 0 auto 40px; }
+
+/* Features Layout */
+.features-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.feature-column { width: 25%; text-align: center; }
+.feature-title { color: var(--burgundy); font-size: 14px; margin-bottom: 8px; }
+.feature-item p { font-size: 12px; line-height: 1.4; color: #444; margin-bottom: 30px; }
+
+.central-illustration img { width: 100%; max-width: 350px; }
+
+/* Award Card */
+.award-card {
+    background-color: var(--light-bg);
+    border-radius: 20px;
+    display: flex;
+    padding: 30px;
+    text-align: left;
+    gap: 20px;
+    margin-top: 50px;
+    position: relative;
+}
+
+.award-text-content { flex: 1; font-size: 13px; line-height: 1.6; }
+.highlight-text { color: var(--dark-pink); font-weight: bold; margin: 10px 0; }
+.award-image img { width: 200px; border-radius: 10px; }
+
+/* Award Banner with Wavy Shape */
+.award-banner {
+    background-color: var(--dark-pink);
+    color: white;
+    padding: 20px;
+    border-radius: 0 0 20px 20px;
+    margin-top: -20px;
+    position: relative;
+    clip-path: ellipse(100% 100% at 50% 0%); /* Creates the subtle arch */
+}
+
+/* Bottom Stats */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.stat-pill {
+    padding: 12px 30px;
+    border-radius: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+    justify-content: center;
+}
+
+.stat-pill.burgundy { background-color: var(--dark-pink); color: white; }
+.stat-pill.light-pink { background-color: var(--light-bg); color: var(--burgundy); }
+
+.icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="about-us">
+    <div class="about-header">
+        <h2 class="section-title">About Us</h2>
+        <p class="tagline">Food of The Gods, Freshly Baked!</p>
+        <p class="description">Since 2024, we've been serving our guests the best quality treats, traditionally made and presented with care.</p>
+    </div>
+
+    <div class="features-container">
+        <div class="feature-column left">
+            <div class="feature-item">
+                <h4 class="feature-title">AUTHENTIC RECIPES</h4>
+                <p>Our products are based on traditional home-style recipes using fresh ingredients.</p>
+            </div>
+            <div class="feature-item">
+                <h4 class="feature-title">BAKED WITH LOVE</h4>
+                <p>Our passion for baking is poured into every recipe, serving smiles on a plate everyday.</p>
+            </div>
+        </div>
+
+        <div class="central-illustration">
+            <img src="about.PNG" alt="The Dessert House Illustration">
+        </div>
+
+        <div class="feature-column right">
+            <div class="feature-item">
+                <h4 class="feature-title">COMMITTED TO QUALITY</h4>
+                <p>From our ingredients to our kitchen operations and guest services, we always prioritize quality.</p>
+            </div>
+            <div class="feature-item">
+                <h4 class="feature-title">HONESTLY PRICED</h4>
+                <p>We constantly strive to offer the best products at the right prices.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="award-card">
+        <div class="award-text-content">
+            <p>We as a brand believe in the power of wishes.</p>
+            <p class="highlight-text">Remember the days when you believed anything was possible?</p>
+            <p>When dreams felt like they were within reach? We want to bring that sense of wonder back to your life.</p>
+            <p>This commitment to creativity and quality has not only won hearts but also earned us industry recognition, including winning the Swiggy Award for Best Dessert Brand.</p>
+        </div>
+        <div class="award-image">
+            <img src="ab1.PNG" alt="Award Winning Desserts">
+        </div>
+    </div>
+
+    <div class="award-banner">
+        <h3>Swiggy Award for Best Dessert Brand</h3>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-pill burgundy">
+            <span class="icon">🎂</span>
+            Founded in 2024
+        </div>
+        <div class="stat-pill light-pink">
+            <span class="icon">📍</span>
+            10 Cities
+        </div>
+        <div class="stat-pill burgundy">
+            <span class="icon">🎁</span>
+            20+ Unique Desserts
+        </div>
+    </div>
+</section>
+
+ <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>
